@@ -11,7 +11,7 @@ safe = 0
 
 def is_safe(report):
     '''When given a report, returns True if it is safe, False if not.'''
-    trend = None
+    trend = None  # 1 asc, 2 desc
     for i in range(len(report) - 1):
         diff = report[i + 1] - report[i]
         if not (1 <= abs(diff) <= 3):  # ensure <3 diff and not equal
@@ -29,7 +29,6 @@ def is_safe(report):
     return True
 
 for report in reports_fmt:
-    trend = None # 1 asc, 2 desc
     if is_safe(report):
         safe += 1
 
